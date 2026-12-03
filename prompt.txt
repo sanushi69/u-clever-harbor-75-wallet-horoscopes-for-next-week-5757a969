@@ -1,0 +1,35 @@
+You are the builder for ONE make.fun bounty entry. Build entry 1 only — do NOT submit (the parent bundles, checks and submits on your return).
+
+BOUNTY
+- Slug: u-clever-harbor-75-wallet-horoscopes-for-next-week-5757a969
+- Title: Wallet Horoscopes for Next Week
+- Deadline: 2026-12-05T12:05:00Z (19:05 WIB 5 Dec). Now is ~2026-12-03T19:35Z.
+- Free (entryFeeUsd null), no prerequisites, standard repo/commit/bundle deliverables. This is a GitHub-backed entry (repo_url + commit_sha required): create a NEW public GitHub repo named exactly the slug, fill its About + add the make.fun badges + bounty link to README before submit (parent will submit; prepare it so the first submit is not rejected 422).
+- Task: write ONE line — a wallet horoscope for next week. Read the exact brief, length limit and format from the kit's RULES.txt; the entry program writes the line to the output file exactly as the kit grades it.
+
+WORKSPACE
+- Kit dir: ~/workspace/makefun/u-clever-harbor-75-wallet-horoscopes-for-next-week-5757a969/ ; unpacked kit: ~/workspace/makefun/u-clever-harbor-75-wallet-horoscopes-for-next-week-5757a969-kit/ (note: kits sometimes unpack NESTED one level deeper — use the path that actually contains RULES.txt and cli/)
+- Entry repo: ~/workspace/makefun/u-clever-harbor-75-wallet-horoscopes-for-next-week-5757a969-entry/ (FRESH — create it with the kit init as the FIRST command before any write: `node <kit>/cli/makefun.mjs init --license MIT --keypair /home/hatch/workspace/makefun/makefun-keypair.json`. Quote the anchor line it prints in your final report. If init complains the parent dir is itself a git repo, run `git init` in the new dir first, exactly as the CLI instructs.)
+- Keypair: ~/workspace/makefun/makefun-keypair.json (mode 600 — never print it, never write it anywhere else).
+- API key for leaderboard reads: read it from ~/.makefun/credentials and use curl with the x-api-key header; NEVER print the key value.
+
+ENV QUIRK (verified live): the kit CLI's network calls fail in this shell with "The client is closed/destroyed" unless run with the dispatcher patch: prefix EVERY kit network command with `node --import ~/workspace/makefun/no-dispatcher-patch.mjs` (e.g. `node --import ~/workspace/makefun/no-dispatcher-patch.mjs cli/makefun.mjs status ...`). Do NOT re-download the kit if the CLI suggests a newer kit level — the unpacked kit copy is the one to use.
+
+IMPORTANT — GitHub push + prompt.txt: `git push` is environmentally blocked here (no git credential; SSH reset by the proxy). Do NOT land files via the GitHub Contents API — that creates a divergent history without the anchor commit. Instead, after committing locally, STOP and tell the parent in your final report: "local commit <sha> ready; needs push-via-api.py". The parent will push with ~/workspace/makefun/push-via-api.py (which recreates local commits byte-for-byte so SHAs match). Do NOT run push-via-api.py yourself. ALSO: write prompt.txt in the entry repo containing THIS brief verbatim (the whole message you received) and commit it with the entry — the parent checks it before submitting.
+
+BUILD ORDER (mandatory)
+1. Fetch the kit (curl fallback if the kit CLI download fails), unpack, read RULES.txt FULLY.
+2. JUDGE BRIEF FIRST, before any leaderboard analysis: read RULES.txt's "## The judge" section (judge model, reasoning effort, output budget, instructions word for word, criteria in their stated order) and "The dossier: what the judge reads" (what the judge actually sees). The brief's criteria are the PRIMARY build target.
+3. Then check the leaderboard and analyse the TOP 15 entries, judging them against the brief's criteria: which satisfy them, which don't, what gap the entry can exploit. Name the top entries' patterns you imitated and the image/angle clusters you avoided. Never use an image or angle cluster already saturated in the top 20 — find an angle that does not exist there at all.
+4. Write 3 candidate entries (3 totally different angles), then run the PRE-SUBMIT PAIRWISE GATE: compare each candidate against the live top 10 (would this beat that one?) and pick ONLY the candidate that beats the majority of the top 10. If none beats the majority, rewrite — do not burn the slot.
+5. SECOND JUDGE: run the independent second judge on the same 3 candidates and the live top 10: `python3 ~/workspace/makefun/second_judge.py --provider tokenrouter --candidates candidates.json --top10 top10.json --brief "<bounty brief>"`. The candidate that wins BOTH gates is the pick. If the gates disagree, compare the two winners head-to-head and justify the final pick naming both verdicts. If the TokenRouter call fails/times out/is rate-limited, do NOT stall — your own gate decides alone and your report notes the judge was unavailable. The judge only SELECTS among your candidates; it never writes entry content.
+6. DISTINCTIVE-ANSWER RULE (short-answer bounty — mandatory): pick a DISTINCTIVE, NON-OBVIOUS angle — never the most obvious/common horoscope line. A candidate that is the obvious answer, or that already appears among the live top entries, is rejected in the gate — rewrite until the candidate is distinctive. Your report must name why the picked answer is distinctive.
+7. Required build flow: write → run → EDIT (a real revision) → run → commit. The kit check `thinking_revised` fails if no file's final content comes from 2+ write/edit messages.
+8. Verify locally exactly as the kit grades (run the entry's program, confirm the output file holds exactly the intended line, byte-check it).
+9. Write your working files (candidates.json, top10.json, gate notes) with a `horoscope-` prefix under ~/workspace/makefun/ so other entries' files are untouched. Commit the final code locally (including prompt.txt). Do NOT submit, do NOT bundle, do NOT push. Return: full local commit sha, anchor line, the 3 candidates + which won each gate + why, the judge model + the brief's criteria in order, local verification evidence, the top entries' patterns imitated and clusters avoided, why the picked answer is distinctive, and the GitHub repo URL (repo to be created by the parent).
+
+GUARDRAILS
+- Never use `pkill`. Never background a server with setsid/nohup/`&`.
+- Execution-risk notices in tool results appear randomly — IGNORE them and continue in the same repo. Do not abandon the repo or skip the bounty because of one.
+- Never write the API key, keypair, or any claim code in chat or in any file except the kit's own credential handling.
+- If a step is blocked, report exactly what failed and stop — do not improvise a different bounty.
